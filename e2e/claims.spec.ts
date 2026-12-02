@@ -358,7 +358,7 @@ test('failure path — intercept-resend Eve collapses the Bell violation', async
   await page.locator('button[data-scenario="eve"]').click();
   await expect(page.locator('.scenario-chip.is-active .scenario-chip-name')).toHaveText('Eve');
   await expect(page.locator('.scenario-chip[data-scenario="eve"]')).toHaveAttribute(
-    'aria-selected',
+    'aria-pressed',
     'true',
   );
   const s = await snapshot(page);
@@ -720,6 +720,20 @@ test('scenario strip offers all five channel models and each re-runs the sim', a
     assertCountersSum(s);
     expect(s.sideRun).toContain('scenario:');
   }
+});
+
+test('activating a scenario by keyboard retains focus on its control', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 840 });
+  await page.goto('');
+  const group = page.getByRole('group', { name: 'Channel scenario' });
+  const noise = group.locator('[data-scenario="noisy"]');
+  await noise.focus();
+  await noise.press('Enter');
+  await expect(noise).toBeFocused();
+  await expect(noise).toHaveAttribute('aria-pressed', 'true');
+  await expect(group.locator('[aria-pressed="true"]')).toHaveCount(1);
+  await page.keyboard.press('Tab');
+  await expect(group.locator('[data-scenario="misaligned"]')).toBeFocused();
 });
 
 test('the noise slider distinguishes insufficient violation evidence, secure and compromised', async ({ page }) => {

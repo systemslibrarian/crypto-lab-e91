@@ -56,7 +56,7 @@ const STATES: State[] = [
     drive: async (page) => {
       await page.locator('.scenario-chip[data-scenario="eve"]').click();
       await expect(page.locator('.scenario-chip[data-scenario="eve"]')).toHaveAttribute(
-        'aria-selected',
+        'aria-pressed',
         'true'
       );
       await expect(page.locator('#e91-output .verdict-headline')).toHaveText('Below classical bound');

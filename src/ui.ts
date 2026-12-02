@@ -196,7 +196,7 @@ function renderRunProtocol(initial: RunState): { node: HTMLElement; api: RunPane
 				</p>
 			</div>
 		</div>
-		<div class="scenario-strip" role="tablist" aria-label="Channel scenario"></div>
+		<div class="scenario-strip" role="group" aria-label="Channel scenario"></div>
 		<div class="scenario-card" id="scenario-card"></div>
 		<div class="e91-inputs" role="group" aria-label="E91 inputs">
 			<label>
@@ -241,26 +241,29 @@ function renderRunProtocol(initial: RunState): { node: HTMLElement; api: RunPane
 
 	function setScenario(id: ScenarioId): void {
 		state.scenario = resolveScenario(id);
-		renderStrip();
+		updateScenarioButtons();
 		renderCard();
 		run();
 		emitState();
 	}
 
-	function renderStrip(): void {
-		strip.innerHTML = SCENARIO_ORDER.map((sid) => {
-			const copy = SCENARIO_COPY[sid];
-			const active = state.scenario.id === sid;
-			return `
-				<button type="button" class="scenario-chip ${active ? 'is-active' : ''}" role="tab" aria-selected="${active}" data-scenario="${sid}">
-					<span class="scenario-chip-emoji" aria-hidden="true">${copy.emoji}</span>
-					<span class="scenario-chip-name">${SCENARIO_LABELS[sid].shortName}</span>
-				</button>
-			`;
-		}).join('');
-		strip.querySelectorAll<HTMLButtonElement>('button[data-scenario]').forEach((btn) => {
-			btn.addEventListener('click', () => setScenario(btn.dataset.scenario as ScenarioId));
-		});
+	strip.innerHTML = SCENARIO_ORDER.map((id) => `
+		<button type="button" class="scenario-chip" data-scenario="${id}">
+			<span class="scenario-chip-emoji" aria-hidden="true">${SCENARIO_COPY[id].emoji}</span>
+			<span class="scenario-chip-name">${SCENARIO_LABELS[id].shortName}</span>
+		</button>
+	`).join('');
+	const scenarioButtons = strip.querySelectorAll<HTMLButtonElement>('button[data-scenario]');
+	for (const button of scenarioButtons) {
+		button.addEventListener('click', () => setScenario(button.dataset.scenario as ScenarioId));
+	}
+
+	function updateScenarioButtons(): void {
+		for (const button of scenarioButtons) {
+			const active = button.dataset.scenario === state.scenario.id;
+			button.classList.toggle('is-active', active);
+			button.setAttribute('aria-pressed', String(active));
+		}
 	}
 
 	function renderCard(): void {
@@ -355,7 +358,7 @@ function renderRunProtocol(initial: RunState): { node: HTMLElement; api: RunPane
 		);
 	});
 
-	renderStrip();
+	updateScenarioButtons();
 	renderCard();
 	run();
 
@@ -368,7 +371,7 @@ function renderRunProtocol(initial: RunState): { node: HTMLElement; api: RunPane
 			roundsInput.value = String(state.rounds);
 			seedInput.value = String(state.seed);
 			transcriptInput.checked = state.transcriptEnabled;
-			renderStrip();
+			updateScenarioButtons();
 			renderCard();
 			run();
 		},
