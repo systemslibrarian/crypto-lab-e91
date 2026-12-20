@@ -140,7 +140,7 @@ function renderHero(): HTMLElement {
 			<aside class="cl-hero-why" aria-label="Why it matters">
 				<span class="cl-hero-why-label">WHY IT MATTERS</span>
 				<p class="cl-hero-why-text">
-					Quantum computers already exist. Q-Day would require a machine able to break deployed public-key systems. E91 uses Bell-test statistics to help bound an eavesdropper's information
+					Quantum computers already exist. Fault tolerance keeps errors in check during a calculation. Q-Day would require enough capacity and speed to break a deployed public-key system in practice. E91 uses Bell-test statistics to help bound an eavesdropper's information
 					under specified protocol and device assumptions. This simulation compares
 					those statistics with the classical bound; it does not certify a secret key.
 				</p>
