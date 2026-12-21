@@ -1,0 +1,10 @@
+[
+  {
+    "doi": "10.1103/physrevlett.67.661",
+    "citation": "Artur K. Ekert. Quantum cryptography based on Bell’s theorem. Physical Review Letters 67, 1991, pp. 661-663.",
+    "catalogId": "CL30891",
+    "checkedUtc": "2026-12-21",
+    "label": "E91 protocol paper",
+    "note": "The original 1991 journal paper introducing the protocol modeled by the lab."
+  }
+]

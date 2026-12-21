@@ -1,0 +1,27 @@
+{
+  "checkedUtc": "2026-12-21T13:42:20.592661+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.1103/physrevlett.67.661",
+      "crossrefDoi": "10.1103/physrevlett.67.661",
+      "title": "Quantum cryptography based on Bell’s theorem",
+      "authors": [
+        "Artur K. Ekert"
+      ],
+      "year": 1991,
+      "publisher": "American Physical Society (APS)",
+      "venue": "Physical Review Letters",
+      "volume": "67",
+      "crossrefPages": "661-663",
+      "officialSource": "https://doi.org/10.1103/physrevlett.67.661",
+      "crossrefSource": "https://api.crossref.org/works/10.1103/physrevlett.67.661",
+      "catalogId": "CL30891",
+      "catalogRowAtCheck": 57238,
+      "catalogYearAtCheck": 1991,
+      "citation": "Artur K. Ekert. Quantum cryptography based on Bell’s theorem. Physical Review Letters 67, 1991, pp. 661-663.",
+      "officialMetadataSource": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.67.661",
+      "editionNote": "The catalog matches the 1991 title and author. The stored catalog copy was not compared byte for byte."
+    }
+  ]
+}

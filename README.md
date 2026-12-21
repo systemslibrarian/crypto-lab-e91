@@ -124,3 +124,13 @@ For why nonlocality alone does not imply a key from standard device-independent 
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **E91 protocol paper.** Artur K. Ekert. Quantum cryptography based on Bell’s theorem. Physical Review Letters 67, 1991, pp. 661-663. [doi:10.1103/physrevlett.67.661](https://doi.org/10.1103/physrevlett.67.661). The original 1991 journal paper introducing the protocol modeled by the lab.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
