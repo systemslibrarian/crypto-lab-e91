@@ -1,7 +1,7 @@
 // ui.ts — E91 entanglement-based QKD interactive UI.
-// Six lab-section panels using the shared style.css conventions; new
-// component classes are defined in extra.css and source all colors from
-// CSS variables.
+// The hero, the exhibit strip and five lab-section panels using the shared
+// style.css conventions; new component classes are defined in extra.css and
+// source all colors from CSS variables.
 
 import {
 	ALICE_ANGLES,
@@ -146,32 +146,6 @@ function renderHero(): HTMLElement {
 				</p>
 			</aside>
 		</header>
-		<details class="why-details">
-			<summary>How is this different from BB84?</summary>
-			<p>
-				BB84 (1984) is prepare-and-measure: Alice picks a polarization and a basis,
-				sends a single photon, and Bob independently picks a measurement basis. It tests
-				QBER under a specified model; a simple intercept-resend Eve has to guess
-				Alice's basis. E91 (1991) is
-				entanglement-based: a source emits a singlet pair, Alice and Bob each
-				measure their half, and they run a Bell test on the joint statistics. Its
-				security can be bounded using Bell statistics under a specified model. The full
-				intercept-resend attack simulated here destroys the violation; weaker attacks
-				need not. A Bell violation alone is not a complete finite-key security proof. Same
-				goal — different physics. See the sibling
-				<code>crypto-lab-bb84</code> demo for the prepare-and-measure side.
-			</p>
-		</details>
-		<div class="hero-metric-card">
-			<p class="hero-metric-label">Bell test</p>
-			<p class="hero-metric-value">classical: |S| ≤ 2</p>
-			<p class="hero-metric-value">quantum: |S| = 2√2 ≈ 2.828</p>
-			<p class="hero-metric-note">
-				This is an idealized educational simulation of the textbook E91 model with five
-				selectable channel scenarios. No detector noise, no finite-key corrections — see
-				the references for the real-experiment story.
-			</p>
-		</div>
 	`;
 	return hero;
 }
@@ -676,6 +650,16 @@ function renderBellExplained(): HTMLElement {
 				<p class="panel-copy">Why entanglement makes eavesdropping visible: the inequality, the angles, what noise and misalignment look like, and the protocol step by step.</p>
 			</div>
 		</div>
+		<div class="hero-metric-card">
+			<p class="hero-metric-label">Bell test</p>
+			<p class="hero-metric-value">classical: |S| ≤ 2</p>
+			<p class="hero-metric-value">quantum: |S| = 2√2 ≈ 2.828</p>
+			<p class="hero-metric-note">
+				This is an idealized educational simulation of the textbook E91 model with five
+				selectable channel scenarios. No detector noise, no finite-key corrections — see
+				the references for the real-experiment story.
+			</p>
+		</div>
 		<div class="bell-grid">${cards}</div>
 		<div class="panel-card" id="postselection-example">
 			<h3>Try selective detection</h3>
@@ -788,6 +772,22 @@ function renderVsBb84(): HTMLElement {
 				<p class="panel-copy">Two protocols for distributing a key under specified physical and protocol assumptions. This page models Bell statistics, not the security proof or post-processing. See the sibling <a class="deployment-link" href="https://systemslibrarian.github.io/crypto-lab-bb84/">crypto-lab-bb84</a> for the prepare-and-measure half.</p>
 			</div>
 		</div>
+		<details class="why-details">
+			<summary>How is this different from BB84?</summary>
+			<p>
+				BB84 (1984) is prepare-and-measure: Alice picks a polarization and a basis,
+				sends a single photon, and Bob independently picks a measurement basis. It tests
+				QBER under a specified model; a simple intercept-resend Eve has to guess
+				Alice's basis. E91 (1991) is
+				entanglement-based: a source emits a singlet pair, Alice and Bob each
+				measure their half, and they run a Bell test on the joint statistics. Its
+				security can be bounded using Bell statistics under a specified model. The full
+				intercept-resend attack simulated here destroys the violation; weaker attacks
+				need not. A Bell violation alone is not a complete finite-key security proof. Same
+				goal — different physics. See the sibling
+				<code>crypto-lab-bb84</code> demo for the prepare-and-measure side.
+			</p>
+		</details>
 		<div class="table-shell" tabindex="0">
 			<table class="math-table compare-e91">
 				<thead>
@@ -842,6 +842,7 @@ function renderSources(): HTMLElement {
 	const section = el('section', 'lab-section');
 	section.id = 'sources';
 	section.setAttribute('aria-labelledby', 'sources-heading');
+	const reviewed = '2026-06';
 
 	const refs = REFERENCES.map((r) => {
 		const titleHtml = r.url
@@ -906,16 +907,6 @@ function renderSources(): HTMLElement {
 				</div>
 			</div>
 		</div>
-	`;
-	return section;
-}
-
-// --- 7. Footer (scripture) ----------------------------------------------
-
-function renderFooter(): HTMLElement {
-	const footer = el('footer', 'lab-section');
-	const reviewed = '2026-06';
-	footer.innerHTML = `
 		<div class="footer-meta">
 			<div class="footer-meta-item">
 				<p class="hero-metric-label">Last reviewed</p>
@@ -926,15 +917,63 @@ function renderFooter(): HTMLElement {
 				<p class="panel-copy">Educational simulation of the standard textbook E91 model with selectable channel scenarios and statistical verdict. Idealized — see the "What this simulation does and does not model" note above for the limits.</p>
 			</div>
 		</div>
-		<p class="panel-copy">Related demos:
-			<a class="deployment-link" href="https://systemslibrarian.github.io/crypto-lab-bb84/">crypto-lab-bb84</a> ·
-			<a class="deployment-link" href="https://systemslibrarian.github.io/crypto-lab-shor/">crypto-lab-shor</a> ·
-			<a class="deployment-link" href="https://systemslibrarian.github.io/crypto-lab-grover/">crypto-lab-grover</a> ·
-			<a class="deployment-link" href="https://systemslibrarian.github.io/crypto-lab-pq-families/">crypto-lab-pq-families</a>
-		</p>
-		<p class="scripture">"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31</p>
 	`;
-	return footer;
+	return section;
+}
+
+// --- Exhibit strip --------------------------------------------------------
+
+/** The exhibits in page order, each by its own heading, for the strip under the hero. */
+const EXHIBITS: readonly { id: string; title: string }[] = [
+	{ id: 'run', title: 'Run the protocol' },
+	{ id: 'bell', title: 'The Bell test, explained' },
+	{ id: 'vs-bb84', title: 'E91 vs BB84' },
+	{ id: 'real-world', title: 'In the real world' },
+	{ id: 'sources', title: 'Sources & further reading' },
+];
+
+function renderStrip(): HTMLElement {
+	const nav = el('nav', 'exhibit-strip');
+	nav.setAttribute('aria-label', 'Exhibits');
+	nav.innerHTML = `
+		<ol role="list">
+			${EXHIBITS.map(
+				(x, i) => `
+			<li><a class="exhibit-strip-item" href="#${x.id}"><span class="exhibit-strip-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span> ${escapeHtml(x.title)}</a></li>`,
+			).join('')}
+		</ol>
+	`;
+	return nav;
+}
+
+/**
+ * Underline the strip cell of the exhibit being read: the last exhibit whose top has
+ * scrolled above a line near the top of the window, or the first exhibit before that.
+ */
+function followStrip(nav: HTMLElement): void {
+	const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a.exhibit-strip-item'));
+	const targets = EXHIBITS.map((x) => document.getElementById(x.id));
+	let queued = false;
+	const update = (): void => {
+		queued = false;
+		const line = Math.max(100, window.innerHeight * 0.3);
+		let current = 0;
+		targets.forEach((target, i) => {
+			if (target && target.getBoundingClientRect().top <= line) current = i;
+		});
+		links.forEach((link, i) => {
+			if (i === current) link.setAttribute('aria-current', 'true');
+			else link.removeAttribute('aria-current');
+		});
+	};
+	const queue = (): void => {
+		if (queued) return;
+		queued = true;
+		window.requestAnimationFrame(update);
+	};
+	window.addEventListener('scroll', queue, { passive: true });
+	window.addEventListener('resize', queue);
+	update();
 }
 
 // --- mountApp ------------------------------------------------------------
@@ -945,13 +984,15 @@ export function mountApp(root: HTMLDivElement): void {
 	const shell = el('div', 'page-shell');
 
 	// The lab's own content lives in a <main> landmark (the shared cl-topbar
-	// supplies banner + nav). The footer stays a sibling of <main> so its
-	// implicit contentinfo role is not nested inside another landmark.
+	// supplies banner + nav). Further reading, Related demos and the scripture
+	// footer follow it in index.html, in the same column.
 	const main = el('main');
 	main.id = 'playground-heading';
 	main.tabIndex = -1;
 
 	main.appendChild(renderHero());
+	const strip = renderStrip();
+	main.appendChild(strip);
 	const { node: runNode, api: runApi } = renderRunProtocol(initial);
 	main.appendChild(runNode);
 	main.appendChild(renderBellExplained());
@@ -959,9 +1000,13 @@ export function mountApp(root: HTMLDivElement): void {
 	main.appendChild(renderRealWorld());
 	main.appendChild(renderSources());
 	shell.appendChild(main);
-	shell.appendChild(renderFooter());
 
 	root.replaceChildren(shell);
+	followStrip(strip);
+
+	// A shared link to an exhibit lands on it once the page is drawn.
+	const target = document.getElementById(window.location.hash.slice(1));
+	if (target && EXHIBITS.some((x) => x.id === target.id)) target.scrollIntoView();
 
 	// URL hash <-> run state two-way binding. Skip programmatic updates to
 	// avoid a feedback loop.
@@ -975,6 +1020,9 @@ export function mountApp(root: HTMLDivElement): void {
 	});
 
 	window.addEventListener('hashchange', () => {
+		// A jump to a part of the page (a strip cell, a skip link) names an
+		// element, not a run: leave the run as it is.
+		if (window.location.hash.length > 1 && document.getElementById(window.location.hash.slice(1))) return;
 		suppress = true;
 		runApi.applyState(decodeStateHash(window.location.hash));
 		suppress = false;
