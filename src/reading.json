@@ -38,5 +38,29 @@
     "catalogId": null,
     "checkedUtc": "2026-12-22",
     "note": "The original CHSH criterion is component reading for the Bell test displayed by the lab. A correlation criterion by itself is distinct from a complete secret-key security proof."
+  },
+  {
+    "label": "Eavesdropping on E91 in the laboratory",
+    "citation": "D. S. Naik, C. G. Peterson, A. G. White, A. J. Berglund, P. G. Kwiat. Entangled State Quantum Cryptography: Eavesdropping on the Ekert Protocol. Physical Review Letters 84, pp. 4733–4736, 2000.",
+    "doi": "10.1103/PhysRevLett.84.4733",
+    "catalogId": "ARX-quant-ph-9912105v1",
+    "checkedUtc": "2026-12-23",
+    "note": "Runs Ekert’s protocol on polarization-entangled photons and tries several eavesdropper strategies against its Bell-inequality check, which made each one readily apparent: the check that the lab’s intercept-resend Eve scenario models."
+  },
+  {
+    "label": "Faking a Bell violation with classical light",
+    "citation": "Jonathan Jogenfors, Ashraf Mohamed Elhassan, Johan Ahrens, Mohamed Bourennane, Jan-Åke Larsson. Hacking the Bell test using classical light in energy-time entanglement–based quantum key distribution. Science Advances 1(11), e1500793, 2015.",
+    "doi": "10.1126/sciadv.1500793",
+    "catalogId": "CL15637",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that, with standard avalanche photodetectors, tailored pulses of classical light can fake a Bell value of up to 3.63, above the quantum bound, in energy-time entanglement QKD without leaving a trace: a hardware counterpart to the lab’s selective-detection example, where a biased sample shows |S| = 4."
+  },
+  {
+    "label": "Device-independent security from the Bell violation",
+    "citation": "Antonio Acín, Nicolas Brunner, Nicolas Gisin, Serge Massar, Stefano Pironio, Valerio Scarani. Device-Independent Security of Quantum Cryptography against Collective Attacks. Physical Review Letters 98, 230501, 2007.",
+    "doi": "10.1103/PhysRevLett.98.230501",
+    "catalogId": "CL30790",
+    "checkedUtc": "2026-12-23",
+    "note": "Finds the optimal collective attack when nothing is assumed about how the devices work and bounds the eavesdropper’s information by the size of the Bell violation: the step from the |S| this lab measures to a security statement, which the simulator does not take."
   }
 ]

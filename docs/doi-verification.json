@@ -101,6 +101,75 @@
       "crossrefSource": "https://api.crossref.org/works/10.1103/PhysRevLett.23.880",
       "editionNote": "Primary physics publication for the CHSH criterion. Current Master Catalog identity remains unresolved; no identifier invented and this extra reading is not counted among the four catalog-selected works.",
       "catalogIdentityStatus": "Current Master Catalog identity unresolved; no catalog identifier inferred."
+    },
+    {
+      "doi": "10.1103/PhysRevLett.84.4733",
+      "title": "Entangled State Quantum Cryptography: Eavesdropping on the Ekert Protocol",
+      "authors": [
+        "D. S. Naik",
+        "C. G. Peterson",
+        "A. G. White",
+        "A. J. Berglund",
+        "P. G. Kwiat"
+      ],
+      "year": 2000,
+      "venue": "Physical Review Letters",
+      "publisher": "American Physical Society",
+      "volume": "84",
+      "issue": "20",
+      "firstPage": "4733",
+      "lastPage": "4736",
+      "citation": "D. S. Naik, C. G. Peterson, A. G. White, A. J. Berglund, P. G. Kwiat. Entangled State Quantum Cryptography: Eavesdropping on the Ekert Protocol. Physical Review Letters 84, pp. 4733–4736, 2000.",
+      "catalogId": "ARX-quant-ph-9912105v1",
+      "catalogYearAtCheck": 1999,
+      "yearNote": "The catalog row is the arXiv record quant-ph/9912105 (1999) and carries this DOI; OpenAlex gives 2000, the year of the Physical Review Letters article cited.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1103/physrevlett.84.4733"
+    },
+    {
+      "doi": "10.1126/sciadv.1500793",
+      "title": "Hacking the Bell test using classical light in energy-time entanglement–based quantum key distribution",
+      "authors": [
+        "Jonathan Jogenfors",
+        "Ashraf Mohamed Elhassan",
+        "Johan Ahrens",
+        "Mohamed Bourennane",
+        "Jan-Åke Larsson"
+      ],
+      "year": 2015,
+      "venue": "Science Advances",
+      "publisher": "American Association for the Advancement of Science",
+      "volume": "1",
+      "issue": "11",
+      "firstPage": "e1500793",
+      "citation": "Jonathan Jogenfors, Ashraf Mohamed Elhassan, Johan Ahrens, Mohamed Bourennane, Jan-Åke Larsson. Hacking the Bell test using classical light in energy-time entanglement–based quantum key distribution. Science Advances 1(11), e1500793, 2015.",
+      "catalogId": "CL15637",
+      "catalogYearAtCheck": 2015,
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1126/sciadv.1500793"
+    },
+    {
+      "doi": "10.1103/PhysRevLett.98.230501",
+      "title": "Device-Independent Security of Quantum Cryptography against Collective Attacks",
+      "authors": [
+        "Antonio Acín",
+        "Nicolas Brunner",
+        "Nicolas Gisin",
+        "Serge Massar",
+        "Stefano Pironio",
+        "Valerio Scarani"
+      ],
+      "year": 2007,
+      "venue": "Physical Review Letters",
+      "publisher": "American Physical Society",
+      "volume": "98",
+      "issue": "23",
+      "firstPage": "230501",
+      "citation": "Antonio Acín, Nicolas Brunner, Nicolas Gisin, Serge Massar, Stefano Pironio, Valerio Scarani. Device-Independent Security of Quantum Cryptography against Collective Attacks. Physical Review Letters 98, 230501, 2007.",
+      "catalogId": "CL30790",
+      "catalogYearAtCheck": 2007,
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1103/physrevlett.98.230501"
     }
   ],
   "catalogSelection": {

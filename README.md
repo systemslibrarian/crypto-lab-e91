@@ -66,13 +66,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-
-- [crypto-lab-bb84](https://systemslibrarian.github.io/crypto-lab-bb84/) — the sibling QKD protocol whose alarm is QBER from no-cloning, not a Bell violation.
-- [crypto-lab-shor](https://systemslibrarian.github.io/crypto-lab-shor/) — Shor's algorithm, the quantum attack that motivates quantum-safe key distribution.
-- [crypto-lab-grover](https://systemslibrarian.github.io/crypto-lab-grover/) — Grover's algorithm and quantum search against symmetric keys.
-- [crypto-lab-pq-families](https://systemslibrarian.github.io/crypto-lab-pq-families/) — the five post-quantum families, the computational alternative to QKD.
-
 ## Statistical interpretation of S
 
 The CHSH parameter `S = E(a₁,b₁) + E(a₁,b₂) + E(a₂,b₁) − E(a₂,b₂)` combines four sample means. Each ±1 product becomes a Bernoulli observation via `X = (A·B + 1)/2`. Hoeffding's inequality gives `P(|p̂ − p| > ε) ≤ 2 exp(−2nε²)`. Allocate `.05/4` error to each setting, choose `ε = √(ln(160)/(2n))`, and transform `p̂ ± ε` back to correlation bounds, intersected with the known domain `[-1,1]`.
@@ -129,12 +122,28 @@ For why nonlocality alone does not imply a key from standard device-independent 
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **E91 protocol paper.** Artur K. Ekert. Quantum cryptography based on Bell’s theorem. Physical Review Letters 67, 1991, pp. 661-663. [doi:10.1103/physrevlett.67.661](https://doi.org/10.1103/physrevlett.67.661). The original 1991 journal paper introducing the protocol modeled by the lab.
 - **BB84 comparison protocol.** Charles H. Bennett, Gilles Brassard. Quantum cryptography: Public key distribution and coin tossing. Theoretical Computer Science 560, pp. 7–11, 2014. [doi:10.1016/j.tcs.2014.05.025](https://doi.org/10.1016/j.tcs.2014.05.025). The BB84 paper supplies the prepare-and-measure comparison to the lab’s entanglement-based protocol. This citation uses the 2014 journal edition of the earlier contribution.
 - **Two-state QKD comparison.** Charles H. Bennett. Quantum cryptography using any two nonorthogonal states. Physical Review Letters 68, pp. 3121–3124, 1992. [doi:10.1103/PhysRevLett.68.3121](https://doi.org/10.1103/PhysRevLett.68.3121). B92 is the original two-state QKD construction, useful for comparing protocol families and state choices. It is not the entanglement/Bell-test protocol simulated here.
 - **BB84 security-proof model.** Peter W. Shor, John Preskill. Simple Proof of Security of the BB84 Quantum Key Distribution Protocol. Physical Review Letters 85, pp. 441–444, 2000. [doi:10.1103/PhysRevLett.85.441](https://doi.org/10.1103/PhysRevLett.85.441). The BB84 proof is comparison reading for the assumptions and classical postprocessing needed in a complete QKD security argument. It is not a proof of this E91 simulator or of security with untrusted devices.
 - **Original CHSH criterion.** John F. Clauser, Michael A. Horne, Abner Shimony, Richard A. Holt. Proposed Experiment to Test Local Hidden-Variable Theories. Physical Review Letters 23, pp. 880–884, 1969. [doi:10.1103/PhysRevLett.23.880](https://doi.org/10.1103/PhysRevLett.23.880). The original CHSH criterion is component reading for the Bell test displayed by the lab. A correlation criterion by itself is distinct from a complete secret-key security proof.
+- **Eavesdropping on E91 in the laboratory.** D. S. Naik, C. G. Peterson, A. G. White, A. J. Berglund, P. G. Kwiat. Entangled State Quantum Cryptography: Eavesdropping on the Ekert Protocol. Physical Review Letters 84, pp. 4733–4736, 2000. [doi:10.1103/PhysRevLett.84.4733](https://doi.org/10.1103/PhysRevLett.84.4733). Runs Ekert’s protocol on polarization-entangled photons and tries several eavesdropper strategies against its Bell-inequality check, which made each one readily apparent: the check that the lab’s intercept-resend Eve scenario models.
+- **Faking a Bell violation with classical light.** Jonathan Jogenfors, Ashraf Mohamed Elhassan, Johan Ahrens, Mohamed Bourennane, Jan-Åke Larsson. Hacking the Bell test using classical light in energy-time entanglement–based quantum key distribution. Science Advances 1(11), e1500793, 2015. [doi:10.1126/sciadv.1500793](https://doi.org/10.1126/sciadv.1500793). Shows that, with standard avalanche photodetectors, tailored pulses of classical light can fake a Bell value of up to 3.63, above the quantum bound, in energy-time entanglement QKD without leaving a trace: a hardware counterpart to the lab’s selective-detection example, where a biased sample shows |S| = 4.
+- **Device-independent security from the Bell violation.** Antonio Acín, Nicolas Brunner, Nicolas Gisin, Serge Massar, Stefano Pironio, Valerio Scarani. Device-Independent Security of Quantum Cryptography against Collective Attacks. Physical Review Letters 98, 230501, 2007. [doi:10.1103/PhysRevLett.98.230501](https://doi.org/10.1103/PhysRevLett.98.230501). Finds the optimal collective attack when nothing is assumed about how the devices work and bounds the eavesdropper’s information by the size of the Bell violation: the step from the |S| this lab measures to a security statement, which the simulator does not take.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [BB84](https://systemslibrarian.github.io/crypto-lab-bb84/)
+- [Shor](https://systemslibrarian.github.io/crypto-lab-shor/)
+- [Grover](https://systemslibrarian.github.io/crypto-lab-grover/)
+- [PQ Families](https://systemslibrarian.github.io/crypto-lab-pq-families/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` in the application directory after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
