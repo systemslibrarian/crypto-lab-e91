@@ -35,8 +35,32 @@ Inside the page:
 - **E91 vs BB84** — six-row comparison table linking the sibling demo.
 - **In the real world** — Bell (1964), Aspect (1982), Ekert (1991), loophole-free Bell (2015), Micius (2017), device-independent QKD (2022).
 - **Sources & further reading** — primary references with DOIs, plus a "what this simulation does and does not model" caveat box.
+- **[Challenge](#challenge-what-is-left-of-s)** — write a Python program that predicts |S| for six disturbed streams, and measure it over fresh games.
 
 **Shareable runs**: the rounds, scenario, scenario knob value, seed, and transcript flag are mirrored to the URL hash. The "Copy link to this run" button gives you a deterministic URL that reproduces the exact run; "Copy results (CSV)" exports the summary and transcript to clipboard.
+
+## Challenge: What Is Left of S?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-e91/#challenge) lets students write and run Python in the page. It has one exercise, at advanced level.
+
+| The program receives | It must return |
+| --- | --- |
+| six streams of entangled pairs, each with its channel (Eve, lost photons, noise, or a turned analyzer) and the strength of it | a list of six numbers: the size of the CHSH value S that Alice and Bob measure in each stream |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then measures 200,000 pairs in each stream with the same engine as the exhibits. A prediction is right when it is at most 0.1 from the measured size and on the same side of 2, so that it says correctly whether the Bell check passes.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | Eve leaves the square root of 2 at every angle, lost pairs change nothing, noise takes away its share, and a turned analyzer counts with twice its angle. |
+| The starter | none | It knows only the undisturbed value, which is wrong for Eve in every game. |
+| A program that says 2 for Eve, the classical limit | none | The limit is what a classical theory can reach at most. Eve's photons stay far below it. |
+| The best guess from the names of the channels | about 1 in 4,000 | The strengths of the noise and the angles are new in every game. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. A right formula does not lose by bad luck: 0.1 is more than six standard deviations of the measured value.
+
+The rules of the game are in `src/challenge/bell-value.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `e91-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else. Its source is in [`python/`](python/), with its own [README](python/README.md).
 
 ## What Can Go Wrong
 
@@ -78,7 +102,7 @@ Coverage assumes independent observations in a **fixed run**, conditioned on set
 
 ## Testing
 
-`scripts/engine.test.mjs` is the source of truth. It covers:
+`scripts/engine.test.mjs` is the source of truth for the engine. It covers:
 
 - The singlet correlation function returns textbook values.
 - The theoretical S for each scenario matches the textbook closed form (`2√2`, `√2` under intercept-resend at π/8, `(1−p)·2√2` under depolarizing noise, `2√2·cos(2δ)` under misalignment, and unchanged under loss).
@@ -90,6 +114,13 @@ Coverage assumes independent observations in a **fixed run**, conditioned on set
 - Per-correlation descriptive standard errors and S confidence bounds are populated; browser controls check table/verdict/gauge/CSV agreement, algebraic limits and model-discrepancy badges.
 - `effectiveRounds` for the lossy channel matches `rounds · η²` to within sampling noise.
 - `resolveScenario` accepts both ID strings and partial-override objects.
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 15 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 One workflow does both. `.github/workflows/deploy.yml` has a `build` job that runs `npm test`, `npm run build` and the Chromium accessibility gate on every push and pull request, and a `deploy` job that ships `dist/` to GitHub Pages on push to `main` and names `build` in `needs:`. The Dependabot auto-merge names the same job, so a bump cannot merge against a lighter gate than the one the deploy runs.
 

@@ -912,3 +912,46 @@ code {
     grid-template-columns: 1fr;
   }
 }
+
+/* The Challenge. The shared panel brings its own stylesheet and reads the --student-* names;
+   they point at this lab's own colours. */
+.cl-hero + .challenge-callout { margin: 1rem 0 0; border: 1px solid #4dc3f7; background: #1e1a26; }
+.cl-hero + .challenge-callout a { color: #4dc3f7; font-weight: 700; }
+#challenge {
+  --student-accent: #4dc3f7;
+  --student-accent-hover: #8ad9fb;
+  --student-accent-ink: #12101a;
+  --student-bg: #12101a;
+  --student-bg-raised: #221d2c;
+  --student-surface: #1e1a26;
+  --student-surface-2: #262130;
+  --student-surface-3: #312a3e;
+  --student-border: var(--line-strong);
+  --student-border-strong: #9a8db5;
+  --student-text: #f0edf5;
+  --student-text-dim: #d5cfe0;
+  --student-text-muted: #b0a6bf;
+  --student-neutral: #b0a6bf;
+  --student-neutral-bg: #221d2c;
+  --student-ok: #3dd9c4;
+  --student-ok-bg: #12302d;
+  --student-ok-ink: #f0edf5;
+  --student-warning: #f0c95a;
+  --student-warning-bg: #2f2814;
+  --student-alarm: #f06868;
+  --student-alarm-bg: #351a22;
+  --student-alarm-ink: #f0edf5;
+  --student-mono: var(--mono);
+  --student-display: system-ui, Arial, sans-serif;
+  scroll-margin-top: 5rem;
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: #1e1a26;
+}
+#challenge details { padding: .8rem 1rem; }
+#challenge #student-trace { max-height: 20rem; overflow-y: auto; }
+/* The page's own look for code and for a verdict box is undone here. */
+#challenge code { padding: 0; background: none; color: inherit; font-size: inherit; }
+#challenge .verdict { border-radius: 4px; }

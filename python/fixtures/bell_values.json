@@ -1,0 +1,14 @@
+{
+ "about": "Channels with |S| worked out by hand from the averages E(a,b). The page and the kit both have to reproduce them.",
+ "runs": [
+  {"run": {"channel": "eve", "eve_angle": 0}, "size": 1.414213562, "passes": false, "why": "E = -0.7071, -0.7071, 0, 0, so S = -1.4142."},
+  {"run": {"channel": "eve", "eve_angle": 45}, "size": 1.414213562, "passes": false, "why": "E = 0, 0, -0.7071, 0.7071, so S = -1.4142."},
+  {"run": {"channel": "eve", "eve_angle": 22.5}, "size": 1.414213562, "passes": false, "why": "The page's own Eve: E = -0.7071, 0, -0.7071, 0, so S = -1.4142."},
+  {"run": {"channel": "lossy", "arrival": 0.8}, "size": 2.828427125, "passes": true, "why": "64 percent of the pairs arrive, and all of them are untouched."},
+  {"run": {"channel": "lossy", "arrival": 0.6}, "size": 2.828427125, "passes": true, "why": "Only 36 percent of the pairs arrive. The value stays the same."},
+  {"run": {"channel": "noisy", "replaced": 0.2}, "size": 2.2627417, "passes": true, "why": "0.8 x 2.828427. The check still passes."},
+  {"run": {"channel": "noisy", "replaced": 0.5}, "size": 1.414213562, "passes": false, "why": "Half of 2.828427: the same value as with Eve, but there is no Eve."},
+  {"run": {"channel": "misaligned", "offset": 15}, "size": 2.449489743, "passes": true, "why": "2.828427 x cos 30 = square root of 6."},
+  {"run": {"channel": "misaligned", "offset": 30}, "size": 1.414213562, "passes": false, "why": "2.828427 x cos 60: half is left."}
+ ]
+}

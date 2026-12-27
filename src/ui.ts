@@ -930,6 +930,8 @@ const EXHIBITS: readonly { id: string; title: string }[] = [
 	{ id: 'vs-bb84', title: 'E91 vs BB84' },
 	{ id: 'real-world', title: 'In the real world' },
 	{ id: 'sources', title: 'Sources & further reading' },
+	// The Challenge stands in index.html, after <main>; src/student-challenge.ts fills it.
+	{ id: 'challenge', title: 'Challenge' },
 ];
 
 function renderStrip(): HTMLElement {

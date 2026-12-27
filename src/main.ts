@@ -1,6 +1,7 @@
 import './style.css';
 import './extra.css';
 import { runE91 } from './engine.ts';
+import { mountE91Challenge } from './student-challenge.ts';
 import { mountApp } from './ui.ts';
 
 // Dev-only self-test. Mirrors the comprehensive node-test suite at
@@ -72,6 +73,7 @@ if (import.meta.env.DEV) {
 }
 
 mountApp(document.querySelector<HTMLDivElement>('#app')!);
+mountE91Challenge(document.getElementById('challenge')!);
 
 (function initThemeToggle() {
 	const button = document.getElementById('theme-toggle') as HTMLButtonElement | null;
