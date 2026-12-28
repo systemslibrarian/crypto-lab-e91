@@ -1,38 +1,38 @@
 {
-  "recordedAt": "2026-12-27T23:50:16.973Z",
+  "recordedAt": "2026-12-28T15:47:58.720Z",
   "testFile": "src/challenge",
   "sourceSha256": "e74a047fd2953f83586133bd87a6c900da71d060de14ca202e144996dcfe74f6",
-  "baselineArtifactSha256": "5446cfd638e6cbaed522abc2d66bc5d32f5c117ceb1b1c1b6248ef7e0de551fb",
-  "restoredArtifactSha256": "5446cfd638e6cbaed522abc2d66bc5d32f5c117ceb1b1c1b6248ef7e0de551fb",
+  "baselineArtifactSha256": "3a750df93f4a830831751872d0966696f63e10cda4a75ea0176047758a93a9e8",
+  "restoredArtifactSha256": "3a750df93f4a830831751872d0966696f63e10cda4a75ea0176047758a93a9e8",
   "mutations": [
     {
       "name": "a game with a wrong prediction is won",
       "file": "src/challenge/scenario-game.ts",
-      "artifactSha256": "155f98ba0bdf5065f1899bc091f8759af217d4e3d1e7810ffc1e4977bcb39cb6",
+      "artifactSha256": "41c099bdd4dd8b56d92b586b87cf88c01595a590578c47bf0169100283385f23",
       "failedTest": "is won only when every prediction is right"
     },
     {
       "name": "a wrong prediction counts as right",
       "file": "src/challenge/bell-value.ts",
-      "artifactSha256": "e4a3eef1ef04ed1c109976f3a51ac29bbe4cdc1135d25f7816a83ba2ccfd769e",
+      "artifactSha256": "e93a6d38d9a9cc502e304c2f62d247a357fd738b1bd5576e1d59e8065b85d878",
       "failedTest": "asks for a close number on the same side of the limit, and refuses other items"
     },
     {
       "name": "Eve measures nothing",
       "file": "src/challenge/bell-value.ts",
-      "artifactSha256": "03dc5c02da0e73d147584372544bf616fd85ef1968588fd1b8a0ab2dc2a08ea7",
+      "artifactSha256": "4c6b589f22f10a00e8bc812fce9c7471679f95a5473995572fb685347125048b",
       "failedTest": "measures every channel that was worked out by hand, pair by pair"
     },
     {
       "name": "the angle is passed on in degrees",
       "file": "src/challenge/bell-value.ts",
-      "artifactSha256": "5d29a22d19a3a5297dc6fe77920ff665ca89fc55c6e091c71c301f127177a0c5",
+      "artifactSha256": "c95880ba843dfde33e1c168e2e1ab57fe0556d741bb3c9bd8ac1d93df7445286",
       "failedTest": "measures every channel that was worked out by hand, pair by pair"
     },
     {
       "name": "the noise replaces the wrong share of the pairs",
       "file": "src/challenge/bell-value.ts",
-      "artifactSha256": "696312c632c205671723399c869a8f918b1b1b35be30b6e00883e339eed63a85",
+      "artifactSha256": "8f2e930fa4542d67d86afc9edd1ace52014a9c471648570594c625f5d04e62a3",
       "failedTest": "measures every channel that was worked out by hand, pair by pair"
     }
   ],

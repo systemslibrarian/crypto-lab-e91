@@ -54,7 +54,7 @@ A game is won only when all answers agree with the lab. The lab computes no outc
 | The worked solution | every game | Eve leaves the square root of 2 at every angle, lost pairs change nothing, noise takes away its share, and a turned analyzer counts with twice its angle. |
 | The starter | none | It knows only the undisturbed value, which is wrong for Eve in every game. |
 | A program that says 2 for Eve, the classical limit | none | The limit is what a classical theory can reach at most. Eve's photons stay far below it. |
-| The best guess from the names of the channels | about 1 in 4,000 | The strengths of the noise and the angles are new in every game. |
+| The best guess from the names of the channels | about 1 in 3,200 | The strengths of the noise and the angles are new in every game. |
 
 The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. A right formula does not lose by bad luck: 0.1 is more than six standard deviations of the measured value.
 

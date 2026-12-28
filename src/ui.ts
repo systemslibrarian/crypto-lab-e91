@@ -132,8 +132,8 @@ function renderHero(): HTMLElement {
 				<p class="cl-hero-sub">Ekert 1991 · Entanglement-based QKD · CHSH Bell test</p>
 				<p class="cl-hero-desc">
 					Run a CHSH Bell test on streams of entangled singlet pairs, watch |S| sit near
-					Tsirelson's bound 2√2 ≈ 2.828, then switch on an intercept-resend Eve (or channel
-					noise) and see S collapse back toward the classical bound of 2.
+					Tsirelson's bound 2√2 ≈ 2.828, then switch on an intercept-resend Eve and see
+					|S| fall to √2 ≈ 1.414, below the classical bound of 2. Channel noise lowers |S| too.
 				</p>
           <p class="cl-hero-desc"><strong>Classical simulation of quantum correlations — no quantum hardware, secret-key security proof or production QKD.</strong></p>
 			</div>

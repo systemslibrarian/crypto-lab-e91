@@ -79,7 +79,7 @@ export const E91_VS_BB84: CompareRow[] = [
 		aspect: 'Eavesdropper signal',
 		bb84: 'QBER (quantum bit-error rate) on sampled sifted bits; noise can raise it too.',
 		e91:
-			"Drop in the CHSH parameter |S| below the quantum value 2√2 toward the classical bound 2.",
+			"Drop in the CHSH parameter |S| below the quantum value 2√2. The intercept-resend attack modeled here leaves √2 ≈ 1.414, below the classical bound 2. Noise can lower |S| too.",
 	},
 	{
 		aspect: 'Trusted source?',

@@ -57,7 +57,8 @@ function samplePair(a: number, b: number, rng: () => number): { A: Outcome; B: O
 
 // Intercept-resend Eve: measures each photon in a fixed basis (eveAngle),
 // collapsing the entanglement, then resends product states. Downstream
-// correlations become a classical mixture and |S| drops back toward 2.
+// correlations become a classical mixture. At this lab's Bell-test angles |S|
+// drops to sqrt(2) for every eveAngle, below the classical bound of 2.
 function samplePairWithEve(
 	a: number,
 	b: number,
